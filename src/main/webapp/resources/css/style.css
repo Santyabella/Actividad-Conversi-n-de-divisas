@@ -1,0 +1,261 @@
+@charset "UTF-8";
+body{
+
+    margin:0;
+
+    padding:0;
+
+    min-height:100vh;
+
+    background:
+    linear-gradient(
+        135deg,
+        #0f172a,
+        #1e3a8a
+    );
+
+    font-family:Arial;
+
+}
+
+.contenedor{
+
+    width:900px;
+
+    margin:auto;
+
+    margin-top:40px;
+
+}
+
+.dashboard-header{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:25px;
+
+    background:
+    linear-gradient(
+        90deg,
+        #1e293b,
+        #2563eb
+    );
+
+    padding:30px;
+
+    border-radius:18px;
+
+    color:white;
+
+    box-shadow:
+    0px 8px 20px
+    rgba(0,0,0,0.3);
+
+    margin-bottom:30px;
+
+}
+
+.icono{
+
+    font-size:60px;
+
+}
+
+.texto-header h1{
+
+    margin:0;
+
+    font-size:32px;
+
+}
+
+.texto-header p{
+
+    margin-top:8px;
+
+    font-size:18px;
+
+}
+
+.texto-header span{
+
+    color:#cbd5e1;
+
+}
+
+.titulo{
+
+    text-align:center;
+
+    color:white;
+
+    padding:20px;
+
+}
+
+.resultado{
+
+    font-size:24px;
+
+    font-weight:bold;
+
+    text-align:center;
+
+    display:block;
+
+    color:#2563eb;
+
+    padding:20px;
+
+}
+
+.card-conversor{
+
+    background:white;
+
+    border-radius:20px;
+
+    padding:25px;
+
+    box-shadow:
+    0 10px 30px
+    rgba(0,0,0,0.15);
+
+    margin-bottom:25px;
+
+}
+
+
+/* RESULTADO */
+
+.card-resultado{
+
+    background:
+    linear-gradient(
+        135deg,
+        #2563eb,
+        #1d4ed8
+    );
+
+    color:white;
+
+    border-radius:18px;
+
+    box-shadow:
+    0px 8px 20px
+    rgba(0,0,0,0.25);
+
+    margin-bottom:25px;
+
+}
+
+
+/* HISTORIAL */
+
+.card-historial{
+
+    background:white;
+
+    border-radius:18px;
+
+    box-shadow:
+    0px 10px 25px
+    rgba(0,0,0,0.15);
+
+}
+
+
+/* TITULOS DE LAS CARDS */
+
+.ui-panel-title{
+
+    font-size:18px;
+
+    font-weight:bold;
+
+}
+
+
+/* TABLA */
+
+.ui-datatable{
+
+    margin-top:15px;
+
+}
+
+
+/* BOTON */
+
+.ui-button{
+
+    width:100%;
+
+    margin-top:15px;
+
+}
+
+
+/* INPUTS */
+
+.ui-inputfield{
+
+    width:100%;
+
+}
+
+.footer-proyecto{
+
+    margin-top:40px;
+
+    padding:18px;
+
+    background:
+    rgba(15,23,42,0.85);
+
+    border-top:
+    1px solid
+    rgba(255,255,255,0.1);
+
+    border-radius:
+    14px 14px 0 0;
+
+    backdrop-filter:
+    blur(6px);
+
+}
+
+
+.footer-contenido{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    flex-wrap:wrap;
+
+    gap:10px;
+
+    color:#cbd5e1;
+
+    font-size:14px;
+
+}
+
+
+.footer-contenido i{
+
+    color:#60a5fa;
+
+}
+
+
+.separador{
+
+    color:#64748b;
+
+}

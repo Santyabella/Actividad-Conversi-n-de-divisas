@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="jakarta.faces.html"
+	xmlns:f="jakarta.faces.core"
+	xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+
+	<title>
+
+		Sistema Conversor de Divisas
+
+	</title>
+
+	<h:outputStylesheet
+		library="css"
+		name="style.css"/>
+
+</h:head>
+
+<h:body>
+
+	<div class="contenedor">
+
+		<!-- DASHBOARD HEADER -->
+
+		<div class="dashboard-header">
+
+			<div class="icono">
+
+				<i class="pi pi-money-bill"></i>
+
+			</div>
+
+			<div class="texto-header">
+
+				<h1>
+
+					Sistema Conversor de Divisas
+
+				</h1>
+
+				<p>
+
+					Conversión COP ↔ USD
+
+				</p>
+
+				<span>
+
+					Proyecto Final • Jakarta Faces • PrimeFaces
+
+				</span>
+
+			</div>
+
+		</div>
+
+		<!-- FORMULARIO -->
+
+		<h:form id="formConversor">
+
+			<p:growl
+				id="mensajes"
+				showDetail="true"/>
+
+			<!-- CARD PRINCIPAL -->
+
+			<p:panel
+				header="Conversor de Divisas"
+				styleClass="card-conversor">
+
+				<p:panelGrid
+					columns="1"
+					style="width:300px">
+
+					<!-- MONTO -->
+
+					<h:outputLabel
+						value="Monto:"/>
+
+					<p:inputNumber
+
+						value="#{dto.conversion.monto}"
+
+						decimalPlaces="2"
+
+						required="true"
+
+						requiredMessage=
+						"Ingrese un monto"/>
+
+					<br/>
+
+					<!-- ORIGEN -->
+
+					<h:outputLabel
+						value=
+						"Moneda Origen:"/>
+
+					<p:selectOneMenu
+
+						value=
+						"#{dto.conversion.monedaOrigen}"
+
+						required="true"
+
+						requiredMessage=
+						"Seleccione moneda origen">
+
+						<f:selectItem
+
+							itemLabel=
+							"Seleccione"
+
+							itemValue=""/>
+
+						<f:selectItem
+
+							itemLabel="COP"
+
+							itemValue="COP"/>
+
+						<f:selectItem
+
+							itemLabel="USD"
+
+							itemValue="USD"/>
+
+					</p:selectOneMenu>
+
+					<br/>
+
+					<!-- DESTINO -->
+
+					<h:outputLabel
+						value=
+						"Moneda Destino:"/>
+
+					<p:selectOneMenu
+
+						value=
+						"#{dto.conversion.monedaDestino}"
+
+						required="true"
+
+						requiredMessage=
+						"Seleccione moneda destino">
+
+						<f:selectItem
+
+							itemLabel=
+							"Seleccione"
+
+							itemValue=""/>
+
+						<f:selectItem
+
+							itemLabel="COP"
+
+							itemValue="COP"/>
+
+						<f:selectItem
+
+							itemLabel="USD"
+
+							itemValue="USD"/>
+
+					</p:selectOneMenu>
+
+				</p:panelGrid>
+
+				<br/>
+
+				<p:commandButton
+
+					value="Convertir"
+
+					action="#{dto.convertir()}"
+
+					process="@form"
+
+					update="@form"
+
+					ajax="true"/>
+
+			</p:panel>
+
+			<br/>
+
+			<!-- RESULTADO -->
+
+			<p:panel
+
+				id="resultado"
+
+				header="Resultado"
+
+				styleClass=
+				"card-resultado">
+
+				<h:outputText
+
+					styleClass=
+					"resultado"
+
+					value=
+					"#{dto.resultadoTexto}"/>
+
+			</p:panel>
+
+			<br/>
+
+			<!-- HISTORIAL -->
+
+			<p:panel
+
+				id="historial"
+
+				header=
+				"Últimas Conversiones"
+
+				styleClass=
+				"card-historial">
+
+				<p:dataTable
+
+					value=
+					"#{dto.historial}"
+
+					var="item"
+
+					paginator="true"
+
+					rows="5"
+
+					stripedRows="true"
+
+					showGridlines="true"
+
+					emptyMessage=
+					"Sin conversiones">
+
+					<p:column
+						headerText=
+						"Monto">
+
+						<h:outputText
+							value=
+							"#{item.monto}"/>
+
+					</p:column>
+
+					<p:column
+						headerText=
+						"Origen">
+
+						<h:outputText
+							value=
+							"#{item.monedaOrigen}"/>
+
+					</p:column>
+
+					<p:column
+						headerText=
+						"Destino">
+
+						<h:outputText
+							value=
+							"#{item.monedaDestino}"/>
+
+					</p:column>
+
+					<p:column
+						headerText=
+						"Resultado">
+
+						<h:outputText
+							value=
+							"#{item.resultado}"/>
+
+					</p:column>
+
+				</p:dataTable>
+
+			</p:panel>
+
+		</h:form>
+
+		<!-- FOOTER -->
+
+		<footer class="footer-proyecto">
+
+			<div class="footer-contenido">
+
+				<i class="pi pi-user"></i>
+
+				<span>
+
+					Est. Santiago Abella Bello
+
+				</span>
+
+				<span class="separador">
+
+					•
+
+				</span>
+
+				<i class="pi pi-envelope"></i>
+
+				<span>
+
+					sabellab@distrital.edu.co
+
+				</span>
+
+				<span class="separador">
+
+					•
+
+				</span>
+
+				<i class="pi pi-calendar"></i>
+
+				<span>
+
+					2026
+
+				</span>
+
+				<span class="separador">
+
+					•
+
+				</span>
+
+				<i class="pi pi-database"></i>
+
+				<span>
+
+					Sistematización de Datos
+
+				</span>
+
+			</div>
+
+		</footer>
+
+	</div>
+
+</h:body>
+
+</html>
